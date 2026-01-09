@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Request Monitor Extension</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+
+    <div class="monitor-header">
+        <h1>Request Monitor</h1>
+    </div>
+
+    <div class="controls">
+        <button id="recordingButton">Start Recording</button>
+    </div>
+    
+    <div class="filter-row">
+        <div class="filter-toggle">
+            <a id="filterToggle" href="#">Filter Settings</a>
+            <span id="filterStatus" class="filter-badge">All Types</span>
+        </div>
+
+        <img id="refreshIcon" src="/src/icon/clear.png" alt="Reload & Clear"
+            title="Reload current page and clear requests" />
+    </div>
+<!-- let requestTypeFilters = {
+    Document: true,
+    Script: true,
+    Stylesheet: true,
+    Image: true,
+    Media: true,
+    Font: true,
+    XHR: true,
+    Fetch: true,
+    WebSocket: true,
+    Other: true,
+}; -->
+
+    <!-- Filter Dialog -->
+    <dialog id="filterDialog">
+        <div class="dialog-header">
+            <h3>Filter Request Types</h3>
+        </div>
+        <div class="dialog-body">
+            <div class="filter-checkboxes">
+                <label><input type="checkbox" class="request-type-filter" data-type="main_frame" checked>
+                    HTML</label>
+                <label><input type="checkbox" class="request-type-filter" data-type="script" checked> JS</label>
+                <label><input type="checkbox" class="request-type-filter" data-type="stylesheet" checked>
+                    CSS</label>
+                <label><input type="checkbox" class="request-type-filter" data-type="image" checked> Images</label>
+                <label><input type="checkbox" class="request-type-filter" data-type="xmlhttprequest" checked>
+                    XHR/AJAX</label>
+                <label><input type="checkbox" class="request-type-filter" data-type="font" checked> Fonts</label>
+                <label><input type="checkbox" class="request-type-filter" data-type="sub_frame" checked>
+                    Iframes</label>
+                <label><input type="checkbox" class="request-type-filter" data-type="object" checked>
+                    Plugins</label>
+            </div>
+
+            <div class="filter-controls">
+                <button id="selectAllButton" class="filter-button">Select All</button>
+                <button id="selectNoneButton" class="filter-button">Select None</button>
+            </div>
+        </div>
+    </dialog>
+
+    <div class="requests-container">
+        <!-- <h3>Captured Requests:</h3> -->
+        <div id="requestsList" class="requests-list"></div>
+        <p id="noRequests" class="no-requests">No requests captured yet. Browse some websites!</p>
+    </div>
+    <div class="controls">
+        <button id="analyzeButton" class="analyze-button" disabled>
+            Analyze
+        </button>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>

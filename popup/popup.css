@@ -1,0 +1,421 @@
+/* popup.css - Request Monitor UI Styles */
+
+body {
+    width: 400px;
+    height: 500px;
+    padding: 15px;
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+}
+
+.monitor-header {
+    text-align: center;
+}
+
+h1 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+
+.controls {
+    display: flex;
+    /* gap: 8px; */
+    margin-bottom: 12px;
+}
+
+
+button {
+    background-color: #4285F4;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    flex: 1;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+#refreshIcon {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    opacity: 0.85;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+
+    /* ทำให้เป็นสีแดง */
+    filter: brightness(0) saturate(100%) invert(14%) sepia(83%) saturate(5750%) hue-rotate(355deg) brightness(60%) contrast(170%);
+}
+
+/* FBBC04 */
+
+#refreshIcon:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+/* hover */
+#refreshButton:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, .28);
+}
+
+/* active */
+#refreshButton:active {
+    transform: translateY(0);
+}
+
+#refreshButton:hover {
+    background-color: #B11616;
+    opacity: 0.9;
+}
+
+#helloButton {
+    background-color: #34A853;
+}
+
+#helloButton:hover {
+    background-color: #2D9249;
+}
+
+#clearButton {
+    background-color: #EA4335;
+}
+
+#clearButton:hover {
+    background-color: #D33126;
+}
+
+#recordingButton {
+    background-color: #B11616;
+    font-size: 13px;
+    font-weight: bold;
+    border: 0.5px solid #CEC9D9;
+    width: 360px;
+    height: 32px;
+    border-radius: 8px;
+}
+
+#recordingButton:hover {
+    background-color: #B11616;
+    opacity: 0.9;
+}
+
+#recordingButton.recording-on {
+    background-color: #FFF4C6;
+    color: #B11616;
+}
+
+#recordingButton.recording-on:hover {
+    background-color: #FFF4C6;
+    opacity: 0.9;
+}
+
+.recording-status {
+    margin: 10px 0;
+    font-size: 12px;
+    color: #666;
+}
+
+#recordingState {
+    font-weight: bold;
+    color: #34A853;
+}
+
+#recordingState.off {
+    color: #EA4335;
+}
+
+.filter-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 5px 0;
+}
+
+/* ซ้าย: text */
+/* .filter-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+} */
+
+.filter-toggle {
+    /* margin: 10px 0; */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+.filter-toggle-button {
+    background-color: #4285F4;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.filter-toggle-button:hover {
+    background-color: #3367D6;
+}
+
+.analyze-button {
+    background-color: #B11616;
+    color: white;
+    margin-top: 5px;
+    font-size: 13px;
+    font-weight: bold;
+    border: 0.5px solid #CEC9D9;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+    width: 360px;
+    height: 32px;
+    border-radius: 8px;
+}
+
+/* เมื่อยังไม่มีข้อมูล */
+.analyze-button:disabled {
+    background-color: #e5e7eb;
+    /* เทาอ่อน */
+    color: #9ca3af;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+#filterToggle {
+    color: #000000;
+    text-decoration: none;
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+#filterToggle:hover {
+    text-decoration: underline;
+}
+
+.filter-badge {
+    /* background-color: #ffffff; */
+    color: #000000;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: bold;
+    transition: all 0.2s ease;
+}
+
+.filter-badge.empty {
+    background-color: #ffebee;
+    color: #c62828;
+}
+
+.filter-badge.partial {
+    background-color: #fff3e0;
+    color: #e65100;
+}
+
+/* Filter Dialog Styles */
+dialog {
+    width: 90%;
+    max-width: 500px;
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    padding: 0;
+    background: white;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+dialog[open] {
+    animation: dialogOpen 0.3s ease;
+}
+
+@keyframes dialogOpen {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -60%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+dialog .dialog-header {
+    padding: 12px 16px;
+    background-color: #B11616;
+    color: white;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+    text-align: center;
+}
+
+/* 4285F4 */
+
+dialog .dialog-header h3 {
+    margin: 0;
+    font-size: 16px;
+    color: white;
+    font-weight: inherit;
+}
+
+dialog .dialog-body {
+    padding: 16px;
+    max-height: 60vh;
+    overflow-y: auto;
+    background-color: #FFF4C6;
+}
+
+.filter-checkboxes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 40px;
+    row-gap: 18px;
+    padding: 5px 12px; 
+    /* บน-ล่าง */
+}
+
+.filter-checkboxes label {
+    display: flex;
+    align-items: center;
+    gap: 12px;          /* ระยะ checkbox ↔ text */
+    font-size: 14px;
+    font-weight: 500;
+    color: #B11616;
+    cursor: pointer;
+}
+
+.filter-checkboxes input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #B11616;
+    cursor: pointer;
+}
+
+
+/* 4285F4 */
+
+.filter-controls {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.filter-button {
+    flex: 1;
+    padding: 6px 8px;
+    font-size: 11px;
+    background-color: #B11616;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.filter-button:hover {
+    opacity: 0.9;
+}
+
+.requests-container {
+    height: 300px;
+    overflow-y: auto;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 16px;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+.requests-list {
+    font-size: 12px;
+}
+
+.request-item {
+    background-color: #FFFDFC;
+    border: 1px solid #FCEACB;
+    border-radius: 8px;
+    padding: 8px;
+    /* border-bottom: 1px solid #eee; */
+    margin-bottom: 5px;
+}
+
+.request-item:last-child {
+    border-bottom: none;
+}
+
+.request-url {
+    color: #000000;
+    font-size: 11px;
+    word-break: break-all;
+    margin: 3px 0;
+}
+/* 1a0dab */
+
+.request-method {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+.method-get {
+    background-color: #E6FFE6;
+    color: #69D797;
+}
+
+.method-post {
+    background-color: #FFF7D6;
+    color: #F0C31A;
+}
+
+.method-put {
+    background-color: #DEF9FC;
+    color: #6EA3E3;
+}
+
+.method-delete {
+    background-color: #FFEAD9;
+    color: #F4988D;
+}
+
+.request-meta {
+    font-size: 10px;
+    color: #666;
+    margin-top: 3px;
+}
+
+.no-requests {
+    text-align: center;
+    color: #999;
+    font-style: italic;
+    margin-top: 50px;
+}
+
+h3 {
+    margin: 10px 0;
+    font-size: 14px;
+    color: #333;
+    /* border-bottom: 1px solid #eee; */
+    padding-bottom: 5px;
+}

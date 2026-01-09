@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Request Analysis - ReqCoon</title>
+    <link rel="stylesheet" href="analysis.css" />
+</head>
+
+<body>
+
+    <div class="analysis-wrapper">
+
+        <!-- Tabs bar -->
+        <div class="tab-bar">
+            <button class="tab active" data-tab="dashboard">
+                Request Dashboard
+            </button>
+            <button class="tab" data-tab="response">
+                Response & Payload
+            </button>
+            <button class="tab" data-tab="ai">
+                AI Analysis
+            </button>
+        </div>
+
+        <div class="analysis-panel">
+            <!-- ===== TAB: Dashboard ===== -->
+            <section class="tab-content active" id="dashboard">
+
+                <div class="grid">
+
+                    <!-- Summary cards -->
+                    <div class="stats summary">
+                        <div class="stat-card">
+                            <span>Total Requests</span>
+                            <strong id="totalRequests">–</strong>
+                        </div>
+                        <div class="stat-card">
+                            <span>Unique URLs</span>
+                            <strong id="uniqueUrls">–</strong>
+                        </div>
+                        <div class="stat-card">
+                            <span>Time Range</span>
+                            <strong>
+                                <span id="timeRange" class="time-value">–</span>
+                                <span class="time-unit">s</span>
+                            </strong>
+                        </div>
+                    </div>
+
+                    <!-- Requests by Type -->
+                    <div class="panel type">
+                        <h3>Requests by Type</h3>
+                        <div id="typeAnalysis" class="bars"></div>
+                    </div>
+
+                    <!-- Requests by Method -->
+                    <div class="panel method">
+                        <h3>Requests by Method</h3>
+
+                        <div class="method-layout">
+                            <canvas id="methodChart" width="260" height="260"></canvas>
+                            <div id="methodLegend" class="method-legend"></div>
+                        </div>
+                    </div>
+
+                    <!-- Top Domains -->
+                    <div class="panel wide domains">
+                        <h3>Top Domains</h3>
+                        <div id="domainAnalysis" class="list"></div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ===== TAB: Response ===== -->
+            <section class="tab-content" id="response">
+                <div class="network-toolbar">
+                    <div class="search-box">
+                        <img id="refreshIcon" src="/src/icon/search.png" alt="Search" title="Search for requests" />
+                        <input id="searchInput" type="text" placeholder="Search requests" />
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div class="type-filter">
+                        <div class="custom-select">
+                            <div class="select-trigger">
+                                <span class="label">All</span>
+                                <img id="refreshIcon" src="/src/icon/arrow_down.png" alt="Chevron Down"
+                                    title="Chevron Down" />
+                            </div>
+
+                            <div class="select-options">
+                                <div class="option active" data-value="all">All</div>
+                                <div class="option" data-value="document">HTML</div>
+                                <div class="option" data-value="script">JS</div>
+                                <div class="option" data-value="stylesheet">CSS</div>
+                                <div class="option" data-value="image">Images</div>
+                                <div class="option" data-value="fetch">XHR / AJAX</div>
+                                <div class="option" data-value="font">Fonts</div>
+                                <div class="option" data-value="iframe">Iframes</div>
+                                <div class="option" data-value="other">Other</div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+
+                <div class="network-layout">
+                    <!-- LEFT: domain list -->
+                    <div class="network-list-container">
+                        <div class="network-button">
+                            <button id="openall" type="button">Open All</button>
+                            <button id="closeall" type="button">Close All</button>
+                        </div>
+                        <!-- display: flex;
+                        align-items: center;
+                        gap: 8px; -->
+
+                        <!-- class="network-list"  -->
+                        <div id="networkList" class="network-list">
+                            <div class="muted network-empty">
+                                No requests captured
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT: detail -->
+                    <div class="network-detail hidden" id="networkDetail">
+                        <!-- 
+                        <div class="detail-header">
+                            <strong id="networkTitle"></strong>
+                            <button id="closeNetwork" type="button">✕</button>
+                        </div> -->
+
+                        <div class="detail-tabs">
+                            <button class="detail-tab" data-tab="headers">Headers</button>
+                            <button class="detail-tab" data-tab="payload">Payload</button>
+                            <button class="detail-tab" data-tab="response">Response</button>
+                        </div>
+                        <div class="detail-body">
+                            <div class="detail-content active" id="net-headers">
+                                <em class="muted">No headers data available</em>
+                            </div>
+                            <div class="detail-content" id="net-payload">
+                                <em class="muted">No payload data available</em>
+                            </div>
+                            <div class="detail-content" id="net-response">
+                                <em class="muted">No response data available</em>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="tab-content" id="ai">
+                <div class="ai-analysis">
+                    <!-- Header -->
+                    <div class="ai-header">
+                        <img id="refreshIcon-rocket" src="/src/icon/rocket.png" alt="Rocket" title="Rocket" />
+                        <h2>AI Analysis</h2>
+                    </div>
+
+                    <!-- information -->
+                    <div class="ai-info-container">
+                        <!-- Info -->
+                        <div class="ai-info">
+                            <img id="refreshIcon-info" src="/src/icon/info.png" alt="Info" title="Info" />
+                            <p>
+                                The system analyzed network and API traffic using OWASP standards and identified a
+                                Medium Risk security posture with no active exploitation.
+                                Key concerns include access control weaknesses, excessive trust in client-supplied data,
+                                and unnecessary data exposure in responses.
+                                <br>
+                                Strengthening authorization checks, minimizing exposed data, and improving security
+                                configurations is recommended.
+                            </p>
+                        </div>
+
+                        <!-- Warning -->
+                        <div class="ai-warning">
+                            <img id="refreshIcon-warning" src="/src/icon/warning.png" alt="Warning" title="Warning" />
+
+                            <div class="warning-content">
+                                <p class="warning-title">
+                                    Please avoid clicking “Get Started” repeatedly.
+                                </p>
+
+                                <ul class="warning-list">
+                                    <li>Repeated submissions : Results won’t change</li>
+                                    <li>Too many requests : Server slowdown</li>
+                                    <li>Submitting while processing : Incomplete results</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="runAi" class="ai-btn">
+                        GET Started
+                    </button>
+
+                    <div id="aiResult" class="ai-result hidden"></div>
+
+                </div>
+            </section>
+
+        </div>
+
+    </div>
+    <script src="marked.min.js"></script>
+    <script src="analysis.js"></script>
+</body>
+
+</html>
