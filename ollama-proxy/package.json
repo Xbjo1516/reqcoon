@@ -1,0 +1,19 @@
+{
+  "name": "ollama-proxy",
+  "version": "1.0.0",
+  "main": "ollama-proxy.js",
+  "type": "module",
+  "system": "You MUST reply in ENGLISH ONLY. Outputting any non-English text is a FAILURE.",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node ollama-proxy.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.2.1"
+  }
+}
